@@ -1,16 +1,81 @@
+{#{% extends 'main/base.html' %}#}
+{##}
+{#{% block title %}View All Lists{% endblock %}#}
+{##}
+{#{% block content %}#}
+{#    <div class="container mt-4">#}
+{#        {% if user.is_authenticated %}#}
+{#            <h2 class="mb-4 text-primary">My list items</h2>#}
+{#            {% if lists %}#}
+{#                <div class="list-group shadow-sm">#}
+{#                    {% for l in lists %}#}
+{#                        <a href="/{{l.id}}" class="list-group-item list-group-item-action">#}
+{#                            <h3 class="mb-1">{{l.name}}</h3>#}
+{#                        </a>#}
+{#                    {% endfor %}#}
+{#                </div>#}
+{#            {% else %}#}
+{#                <div class="alert alert-info">#}
+{#                    You haven't created any lists yet.#}
+{#                </div>#}
+{#            {% endif %}#}
+{#        {% else %}#}
+{#            <div class="card border-0 shadow-sm p-4 text-center">#}
+{#                <div class="card-body">#}
+{#                    <h3 class="card-title mb-4">Welcome to the list management system</h3>#}
+{#                    <p class="card-text mb-4">Please log in or register to start using our services</p>#}
+{#                    <div class="d-flex justify-content-center gap-3">#}
+{#                        <a href="/login" class="btn btn-outline-primary btn-lg">Login</a>#}
+{#                        <div style="width: 30px"></div>#}
+{#                        <a href="/register" class="btn btn-outline-primary btn-lg">Register</a>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        {% endif %}#}
+{#    </div>#}
+{#{% endblock %}#}
+
+
 {% extends 'main/base.html' %}
 
 {% block title %}View All Lists{% endblock %}
 
-
 {% block content %}
-	{% if user.is_authenticated %}
-		<ul class="list-group">
-		{% for l in lists %}
-			<li class="list-group-item"><a href="/{{l.id}}"><h3>{{l.name}}</h3></a></li>
-		{% endfor %}
-		</ul>
-	{% else %}
-		<h3>Login <a href="/login">Here</a></h3>
-	{% endif %}
+    <div class="container mt-4">
+        {% if user.is_authenticated %}
+            <h2 class="mb-4 text-primary">My list items</h2>
+            {% if lists %}
+                <div class="list-group shadow-sm">
+                    {% for l in lists %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/{{l.id}}" class="flex-grow-1">
+                                <h3 class="mb-1">{{l.name}}</h3>
+                            </a>
+                            <form method="POST" action="{% url 'delete_list' l.id %}" class="ms-2">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    You haven't created any lists yet.
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="card border-0 shadow-sm p-4 text-center">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Welcome to the list management system</h3>
+                    <p class="card-text mb-4">Please log in or register to start using our services</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="/login" class="btn btn-outline-primary btn-lg">Login</a>
+                        <div style="width: 30px"></div>
+                        <a href="/register" class="btn btn-outline-primary btn-lg">Register</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
 {% endblock %}
+
